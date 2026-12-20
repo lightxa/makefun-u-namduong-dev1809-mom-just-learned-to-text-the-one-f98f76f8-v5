@@ -1,46 +1,48 @@
-"""One line entry: a mom's first text after learning to text.
+"""Mom just learned to text: the one liner.
 
 Candidates considered:
-1. HELLO DEAR THIS IS MOM I AM TEXTING FROM THE GROCERY STORE DO WE NEED
-   EGGS ALSO WHY IS EVERYONE STARING AT MY CAPS
-2. Hello dear, this is Mom, please confirm you received this, also the
-   neighbor's wifi password is still password right
-3. hi honey it's mom, i learned to text so now i can worry in writing
-   too. call me when you get this. love mom
+1. An all caps dinner summons, recognisable but expected.
+2. Autocorrect turning love into loaf, sweet but small.
+3. Mom announcing she can now worry in writing too, then asking
+   for a call anyway.
 
-Judge reasoning: Candidate 3 wins because the twist is emotional, not
-just formatting. Worrying in writing names exactly what a mom does with
-a new channel, the lowercase run-on rhythm sounds like a real first
-text, and asking for a call right after texting is the specific,
-recognizable contradiction that lands the joke at the end.
+Judge reasoning: the third text captures the whole new channel in
+one beat. The technology changes, the mother does not, and the
+sign off makes it feel typed by real thumbs.
 """
 
 import os
 from pathlib import Path
 
+
 LINE = (
-    "hi honey it's mom, i learned to text so now i can worry in writing "
-    "too. call me when you get this. love mom"
+    "hi honey it's mom, i learned to text so now i can worry in "
+    "writing too. call me when you get this. love mom"
 )
-MAX_CHARS = 120
 
 
 def build_entry() -> str:
-    assert LINE.strip(), "entry must not be empty"
-    assert "\n" not in LINE, "entry must be one line"
-    assert len(LINE) <= MAX_CHARS, "entry exceeds character limit"
-    return LINE
+    """Return the final single line entry."""
+    text = LINE.strip()
+    assert text
+    assert "\n" not in text
+    assert len(text) <= 120
+    assert "worry in writing" in text
+    return text
 
 
 def output_dir() -> Path:
-    return Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    """Resolve where the entry file should be written."""
+    raw = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    path = Path(raw)
+    path.mkdir(parents=True, exist_ok=True)
+    return path
 
 
 def main() -> None:
     entry = build_entry()
-    target = output_dir()
-    target.mkdir(parents=True, exist_ok=True)
-    (target / "entry.txt").write_text(entry + "\n", encoding="utf-8")
+    target = output_dir() / "entry.txt"
+    target.write_text(entry + "\n", encoding="utf-8")
     print(entry)
 
 
